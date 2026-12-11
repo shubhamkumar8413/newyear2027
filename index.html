@@ -804,25 +804,26 @@
                 return;
             }
 
-            triggerRewardedVideoAd(() => {
-                const baseUrl = window.location.href.split('?')[0];
-                const currentQuoteText = document.getElementById('card-quote').innerText.replace(/^"|"$/g, '');
-                const params = new URLSearchParams({
-                    n: nameVal,
-                    t: currentThemeKey,
-                    l: currentLang,
-                    m: selectedMusicTrack,
-                    q: currentQuoteText
-                });
-                const shareUrl = `${baseUrl}?${params.toString()}`;
-
-                const msg = currentLang === 'en'
-                    ? `✨ *${nameVal}* has sent a special surprise greeting for you! 🎁\n👇 Touch the blue link to open 👇\n${shareUrl}`
-                    : `✨ *${nameVal}* ने आपके लिए एक खास सरप्राइज कार्ड भेजा है! 🎁\n👇 नीली लिंक को टच करके खोलें 👇\n${shareUrl}`;
-
-                const waLink = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
-                window.open(waLink, '_blank');
+            const baseUrl = window.location.href.split('?')[0];
+            const currentQuoteText = document.getElementById('card-quote').innerText.replace(/^"|"$/g, '');
+            const params = new URLSearchParams({
+                n: nameVal,
+                t: currentThemeKey,
+                l: currentLang,
+                m: selectedMusicTrack,
+                q: currentQuoteText
             });
+            const shareUrl = `${baseUrl}?${params.toString()}`;
+
+            const msg = currentLang === 'en'
+                ? `✨ *${nameVal}* has sent a special surprise greeting for you! 🎁\n👇 Touch the blue link to open 👇\n${shareUrl}`
+                : `✨ *${nameVal}* ने आपके लिए एक खास सरप्राइज कार्ड भेजा है! 🎁\n👇 नीली लिंक को टच करके खोलें 👇\n${shareUrl}`;
+
+            const encodedMsg = encodeURIComponent(msg);
+            const waUrl = `https://api.whatsapp.com/send?text=${encodedMsg}`;
+
+            // Direct navigation works reliably on all mobile browsers without popup blockers
+            window.location.href = waUrl;
         }
 
         // Download Greeting Card as PNG Status Image

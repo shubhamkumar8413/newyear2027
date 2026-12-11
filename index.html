@@ -1,4 +1,4 @@
-```html
+
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
 <html lang="hi">
@@ -62,6 +62,10 @@
         .theme-royal {
             background: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 50%, #831843 100%);
             border: 4px solid #38bdf8;
+        }
+        .theme-suvichar {
+            background: linear-gradient(135deg, #064e3b 0%, #0f766e 50%, #1e3a8a 100%);
+            border: 4px solid #34d399;
         }
         .gold-text {
             background: linear-gradient(to right, #fde047, #f59e0b, #fef08a);
@@ -253,16 +257,34 @@
             </div>
 
             <!-- Theme & Occasion Selector -->
-            <div class="grid grid-cols-3 gap-2">
-                <button type="button" onclick="setTheme('newyear')" id="btn-theme-newyear" class="py-2.5 px-2 rounded-xl bg-yellow-500 text-gray-900 font-bold text-xs sm:text-sm shadow transition flex flex-col items-center">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="setTheme('newyear')" id="btn-theme-newyear" class="py-2.5 px-2 rounded-xl bg-yellow-500 text-gray-900 font-bold text-xs shadow transition flex flex-col items-center">
                     <span id="theme-ny-label">🎆 न्यू ईयर 2027</span>
                 </button>
-                <button type="button" onclick="setTheme('christmas')" id="btn-theme-christmas" class="py-2.5 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition flex flex-col items-center">
+                <button type="button" onclick="setTheme('christmas')" id="btn-theme-christmas" class="py-2.5 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition flex flex-col items-center">
                     <span id="theme-xmas-label">🎄 क्रिसमस 2026</span>
                 </button>
-                <button type="button" onclick="setTheme('royal')" id="btn-theme-royal" class="py-2.5 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition flex flex-col items-center">
+                <button type="button" onclick="setTheme('royal')" id="btn-theme-royal" class="py-2.5 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition flex flex-col items-center">
                     <span id="theme-royal-label">✨ रॉयल थीम</span>
                 </button>
+                <button type="button" onclick="setTheme('suvichar')" id="btn-theme-suvichar" class="py-2.5 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition flex flex-col items-center">
+                    <span id="theme-suvichar-label">📖 डेली सुविचार</span>
+                </button>
+            </div>
+
+            <!-- Background Music Selector -->
+            <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <label for="music-select" class="flex items-center space-x-2 text-xs sm:text-sm font-semibold text-pink-200 whitespace-nowrap">
+                    <i class="fa-solid fa-music text-pink-400"></i>
+                    <span id="music-select-label">म्यूजिक चुनें:</span>
+                </label>
+                <select id="music-select" onchange="changeSelectedMusic(this.value)" class="w-full max-w-[210px] bg-gray-900 text-yellow-300 text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 border border-yellow-400/40 outline-none">
+                    <option value="ny_party">🎆 New Year Party Beat</option>
+                    <option value="ny_classic">🥂 Auld Lang Syne (New Year)</option>
+                    <option value="xmas_jingle">🔔 Jingle Bells (Christmas)</option>
+                    <option value="xmas_wish">🎄 We Wish You Merry Xmas</option>
+                    <option value="royal_chime">✨ Royal Magical Chimes</option>
+                </select>
             </div>
 
             <!-- Quote Change Button -->
@@ -420,6 +442,7 @@
                 themeNy: "🎆 न्यू ईयर 2027",
                 themeXmas: "🎄 क्रिसमस 2026",
                 themeRoyal: "✨ रॉयल थीम",
+                themeSuvichar: "📖 डेली सुविचार",
                 quoteBtn: "शायरी बदलें",
                 enWishBtn: "English Wish चुनें",
                 waBtn: "WhatsApp पर भेजें",
@@ -438,6 +461,13 @@
                         '"देवदूत बनके कोई आएगा, सारी आशाएं तुम्हारी पूरी करके जाएगा, क्रिसमस के इस शुभ दिन पर, तोहफे खुशियों के दे जाएगा! Merry Christmas!"',
                         '"खुदा से क्या मांगू तुम्हारे वास्ते, सदा खुशियां ही हो तुम्हारे रास्ते, हंसी तुम्हारे चेहरे पर रहे इस तरह, खुशबू फूल का साथ निभाती है जिस तरह!"',
                         '"सांता लाए आपके जीवन में खुशियों की बहार, मुबारक हो आपको क्रिसमस का यह प्यारा त्योहार!"'
+                    ],
+                    suvichar: [
+                        '"सफलता उन्हीं को मिलती है जिनके सपनों में जान होती है, पंखों से कुछ नहीं होता, हौसलों से उड़ान होती है!"',
+                        '"हर सुबह एक नया अवसर लेकर आती है, बस ज़रूरत है तो एक प्यारी सी मुस्कान और सकारात्मक सोच के साथ शुरुआत करने की। सुप्रभात!"',
+                        '"वक़्त से लड़कर जो नसीब बदल दे, इंसान वही जो अपनी तक़दीर बदल दे। कल क्या होगा कभी मत सोचो, क्या पता कल वक़्त खुद अपनी तस्वीर बदल दे!"',
+                        '"रिश्ते और विश्वास दोनों ही बहुत कीमती होते हैं, इन्हें निभाने के लिए शब्दों से ज़्यादा दिल की सच्चाई ज़रूरी होती है!"',
+                        '"मुस्कुराना हर किसी के बस की बात नहीं, मुस्कुरा वही सकता है जो दिल का अमीर हो!"'
                     ]
                 }
             },
@@ -455,6 +485,7 @@
                 themeNy: "🎆 New Year 2027",
                 themeXmas: "🎄 Christmas 2026",
                 themeRoyal: "✨ Royal Theme",
+                themeSuvichar: "📖 Daily Quotes",
                 quoteBtn: "Change Wish",
                 enWishBtn: "Next English Wish",
                 waBtn: "Share on WhatsApp",
@@ -477,6 +508,13 @@
                         '"May Santa Claus bring endless happiness, laughter, and blessings to your home this Christmas!"',
                         '"Sending you the spirit of love, joy, and giving. Have a blessed and Merry Christmas 2026!"',
                         '"May your home be filled with the joy of the Christmas season and your heart with warmth and cheer!"'
+                    ],
+                    suvichar: [
+                        '"Believe in yourself and all that you are. Know that there is something inside you that is greater than any obstacle!"',
+                        '"Every new morning is a blank page in the diary of your life. Write a beautiful story today with a smile!"',
+                        '"Difficult roads often lead to beautiful destinations. Never give up on your dreams!"',
+                        '"A positive attitude gives you power over your circumstances instead of your circumstances having power over you!"',
+                        '"Kindness is a language which the deaf can hear and the blind can see. Have a wonderful day ahead!"'
                     ]
                 }
             }
@@ -484,10 +522,41 @@
 
         let currentLang = 'hi';
         let currentOccasion = 'newyear';
+        let currentThemeKey = 'newyear';
         let currentQuoteIndex = 0;
         let isCardEnglishForced = false;
+        let selectedMusicTrack = 'ny_party';
         let videoTimerInterval = null;
         let idleCurtainTimer = null;
+
+        // 5 Built-in Festive Melodies (Web Audio API Frequencies & Wave Types)
+        const musicTracks = {
+            ny_party: {
+                wave: 'sawtooth',
+                tempo: 220,
+                notes: [523, 659, 784, 1046, 784, 659, 587, 698, 880, 1174, 880, 698, 523, 784, 1046, 0]
+            },
+            ny_classic: {
+                wave: 'triangle',
+                tempo: 360,
+                notes: [261, 349, 349, 349, 440, 392, 349, 392, 440, 349, 349, 440, 523, 587, 0]
+            },
+            xmas_jingle: {
+                wave: 'triangle',
+                tempo: 280,
+                notes: [330, 330, 330, 0, 330, 330, 330, 0, 330, 392, 261, 293, 330, 0]
+            },
+            xmas_wish: {
+                wave: 'sine',
+                tempo: 300,
+                notes: [261, 349, 349, 392, 349, 330, 293, 293, 293, 392, 392, 440, 392, 349, 330, 261, 0]
+            },
+            royal_chime: {
+                wave: 'sine',
+                tempo: 260,
+                notes: [523, 659, 784, 987, 1046, 987, 784, 659, 587, 740, 880, 1174, 880, 740, 0]
+            }
+        };
 
         // Initialize on Page Load
         window.onload = function() {
@@ -545,34 +614,45 @@
             document.getElementById('theme-ny-label').innerText = t.themeNy;
             document.getElementById('theme-xmas-label').innerText = t.themeXmas;
             document.getElementById('theme-royal-label').innerText = t.themeRoyal;
+            document.getElementById('theme-suvichar-label').innerText = t.themeSuvichar;
             document.getElementById('btn-quote-text').innerText = t.quoteBtn;
             document.getElementById('btn-en-wish-text').innerText = t.enWishBtn;
             document.getElementById('btn-wa-text').innerText = t.waBtn;
             document.getElementById('btn-dl-text').innerText = t.dlBtn;
-
+            
             updateCardLive();
             updateCustomQuoteLive();
         }
 
-        // Live Update Name on Card
+        // Live Name Update Handler
         function updateCardLive() {
             const nameVal = document.getElementById('user-name-input').value.trim();
-            const defaultText = i18n[currentLang].defaultName;
-            document.getElementById('display-name').innerText = nameVal ? nameVal : defaultText;
+            const displayEl = document.getElementById('display-name');
+            if (nameVal) {
+                displayEl.innerText = nameVal;
+            } else {
+                const params = new URLSearchParams(window.location.search);
+                displayEl.innerText = params.get('n') || i18n[currentLang].defaultName;
+            }
         }
 
-        // Switch Card Theme (New Year, Christmas, Royal)
+        // Switch Card Theme (New Year, Christmas, Royal, Suvichar)
         function setTheme(themeName) {
+            currentThemeKey = themeName;
             const card = document.getElementById('greeting-card');
-            card.classList.remove('theme-newyear', 'theme-christmas', 'theme-royal');
+            card.classList.remove('theme-newyear', 'theme-christmas', 'theme-royal', 'theme-suvichar');
             
-            ['newyear', 'christmas', 'royal'].forEach(t => {
+            ['newyear', 'christmas', 'royal', 'suvichar'].forEach(t => {
                 const btn = document.getElementById(`btn-theme-${t}`);
-                btn.className = "py-2.5 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition flex flex-col items-center";
+                if (btn) {
+                    btn.className = "py-2.5 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition flex flex-col items-center";
+                }
             });
 
             const activeBtn = document.getElementById(`btn-theme-${themeName}`);
-            activeBtn.className = "py-2.5 px-2 rounded-xl bg-yellow-500 text-gray-900 font-bold text-xs sm:text-sm shadow transition flex flex-col items-center";
+            if (activeBtn) {
+                activeBtn.className = "py-2.5 px-2 rounded-xl bg-yellow-500 text-gray-900 font-bold text-xs shadow transition flex flex-col items-center";
+            }
 
             if (themeName === 'christmas') {
                 card.classList.add('theme-christmas');
@@ -581,6 +661,7 @@
                 document.getElementById('card-year').innerText = "2026";
                 document.getElementById('deco-left').innerText = "🎄";
                 document.getElementById('deco-right').innerText = "🎅";
+                changeSelectedMusic('xmas_jingle', false);
             } else if (themeName === 'royal') {
                 card.classList.add('theme-royal');
                 currentOccasion = 'newyear';
@@ -588,6 +669,15 @@
                 document.getElementById('card-year').innerText = "2027";
                 document.getElementById('deco-left').innerText = "👑";
                 document.getElementById('deco-right').innerText = "🥂";
+                changeSelectedMusic('royal_chime', false);
+            } else if (themeName === 'suvichar') {
+                card.classList.add('theme-suvichar');
+                currentOccasion = 'suvichar';
+                document.getElementById('card-heading').innerText = currentLang === 'en' ? "Daily Inspiration" : "आज का सुविचार";
+                document.getElementById('card-year').innerText = currentLang === 'en' ? "Good Vibes ✨" : "अनमोल वचन ✨";
+                document.getElementById('deco-left').innerText = "📖";
+                document.getElementById('deco-right').innerText = "🌸";
+                changeSelectedMusic('royal_chime', false);
             } else {
                 card.classList.add('theme-newyear');
                 currentOccasion = 'newyear';
@@ -595,11 +685,26 @@
                 document.getElementById('card-year').innerText = "2027";
                 document.getElementById('deco-left').innerText = "✨";
                 document.getElementById('deco-right').innerText = "🎆";
+                changeSelectedMusic('ny_party', false);
             }
 
             currentQuoteIndex = 0;
             updateCustomQuoteLive();
             launchFireworkBurst();
+        }
+
+        // Change Selected Background Music Track
+        function changeSelectedMusic(trackKey, autoPlayNow = true) {
+            if (!musicTracks[trackKey]) return;
+            selectedMusicTrack = trackKey;
+            const selectEl = document.getElementById('music-select');
+            if (selectEl) selectEl.value = trackKey;
+
+            if (isMusicPlaying || autoPlayNow) {
+                isMusicPlaying = false;
+                if (musicInterval) clearInterval(musicInterval);
+                playFestiveJingle();
+            }
         }
 
         // Cycle Shayari / Quote
@@ -704,8 +809,9 @@
                 const currentQuoteText = document.getElementById('card-quote').innerText.replace(/^"|"$/g, '');
                 const params = new URLSearchParams({
                     n: nameVal,
-                    t: currentOccasion,
+                    t: currentThemeKey,
                     l: currentLang,
+                    m: selectedMusicTrack,
                     q: currentQuoteText
                 });
                 const shareUrl = `${baseUrl}?${params.toString()}`;
@@ -753,6 +859,7 @@
             const sharedName = params.get('n');
             const sharedTheme = params.get('t');
             const sharedLang = params.get('l');
+            const sharedMusic = params.get('m');
             const sharedQuote = params.get('q');
 
             if (sharedLang && (sharedLang === 'hi' || sharedLang === 'en')) {
@@ -761,6 +868,11 @@
             }
             if (sharedTheme) {
                 setTheme(sharedTheme);
+            }
+            if (sharedMusic && musicTracks[sharedMusic]) {
+                selectedMusicTrack = sharedMusic;
+                const selectEl = document.getElementById('music-select');
+                if (selectEl) selectEl.value = sharedMusic;
             }
             if (sharedName) {
                 document.getElementById('display-name').innerText = sharedName;
@@ -844,6 +956,7 @@
                 const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
                 const s = Math.floor((diff % (1000 * 60)) / 1000);
+
                 document.getElementById('cd-days').innerText = String(d).padStart(2, '0');
                 document.getElementById('cd-hours').innerText = String(h).padStart(2, '0');
                 document.getElementById('cd-mins').innerText = String(m).padStart(2, '0');
@@ -851,43 +964,80 @@
             }, 1000);
         }
 
-        // Web Audio API Festive Jingle (Zero External Files)
+        // Web Audio API Festive Jingle (Zero External Files, 5 Built-in Tracks)
         let isMusicPlaying = false;
         let musicInterval = null;
+        let audioCtxInstance = null;
+        let activeOscillator = null;
+
+        function stopCurrentMusic() {
+            isMusicPlaying = false;
+            if (musicInterval) {
+                clearInterval(musicInterval);
+                musicInterval = null;
+            }
+            if (activeOscillator) {
+                try {
+                    activeOscillator.stop();
+                    activeOscillator.disconnect();
+                } catch (e) {}
+                activeOscillator = null;
+            }
+            const icon = document.getElementById('music-icon');
+            if (icon) icon.className = 'fa-solid fa-volume-xmark';
+        }
+
         function playFestiveJingle() {
-            if (isMusicPlaying) return;
+            stopCurrentMusic();
             try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
-                const notes = [330, 330, 330, 0, 330, 330, 330, 0, 330, 392, 261, 293, 330, 0];
+                if (!audioCtxInstance) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    audioCtxInstance = new AudioCtx();
+                }
+                if (audioCtxInstance.state === 'suspended') {
+                    audioCtxInstance.resume();
+                }
+                const track = musicTracks[selectedMusicTrack] || musicTracks.ny_party;
+                const notes = track.notes;
                 let step = 0;
                 isMusicPlaying = true;
-                document.getElementById('music-icon').className = 'fa-solid fa-volume-high';
-                musicInterval = setInterval(() => {
+                const icon = document.getElementById('music-icon');
+                if (icon) icon.className = 'fa-solid fa-volume-high';
+
+                const playNote = () => {
                     if (!isMusicPlaying) return;
+                    if (activeOscillator) {
+                        try {
+                            activeOscillator.stop();
+                            activeOscillator.disconnect();
+                        } catch (e) {}
+                        activeOscillator = null;
+                    }
                     const freq = notes[step % notes.length];
                     if (freq > 0) {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = 'triangle';
-                        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-                        gain.gain.setValueAtTime(0.06, ctx.currentTime);
-                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                        const osc = audioCtxInstance.createOscillator();
+                        const gain = audioCtxInstance.createGain();
+                        osc.type = track.wave;
+                        osc.frequency.setValueAtTime(freq, audioCtxInstance.currentTime);
+                        gain.gain.setValueAtTime(0.05, audioCtxInstance.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, audioCtxInstance.currentTime + (track.tempo / 1000) * 0.9);
                         osc.connect(gain);
-                        gain.connect(ctx.destination);
+                        gain.connect(audioCtxInstance.destination);
                         osc.start();
-                        osc.stop(ctx.currentTime + 0.26);
+                        osc.stop(audioCtxInstance.currentTime + (track.tempo / 1000) * 0.92);
+                        activeOscillator = osc;
                     }
                     step++;
-                }, 320);
+                };
+
+                playNote();
+                musicInterval = setInterval(playNote, track.tempo);
             } catch (e) {}
         }
 
         function toggleFestiveMusic() {
             if (isMusicPlaying) {
-                isMusicPlaying = false;
-                clearInterval(musicInterval);
-                document.getElementById('music-icon').className = 'fa-solid fa-volume-xmark';
+                stopCurrentMusic();
             } else {
                 playFestiveJingle();
             }
@@ -962,4 +1112,3 @@
     </script>
 </body>
 </html>
-```
